@@ -2,7 +2,8 @@
     "name": "BlanketGhost.ContentSizeAdjuster.Editor",
     "rootNamespace": "",
     "references": [
-        "GUID:2c0c9b8983537f54689210db9c8c3f11"
+        "GUID:2c0c9b8983537f54689210db9c8c3f11",
+        "UnityEngine.UI"
     ],
     "includePlatforms": [
         "Editor"
