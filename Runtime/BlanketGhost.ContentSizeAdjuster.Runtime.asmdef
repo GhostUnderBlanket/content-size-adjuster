@@ -1,3 +1,6 @@
 {
-	"name": "BlanketGhost.ContentSizeAdjuster.Runtime"
+	"name": "BlanketGhost.ContentSizeAdjuster.Runtime",
+	"references": [
+		"UnityEngine.UI"
+	]
 }

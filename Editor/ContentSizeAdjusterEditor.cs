@@ -22,8 +22,6 @@ namespace BlanketGhost.Tools.Editor
 
         public override void OnInspectorGUI()
         {
-            var contentSizeAdjuster = (ContentSizeAdjuster)target;
-
             serializedObject.Update();
 
             float totalWidth = EditorGUIUtility.currentViewWidth;
@@ -40,11 +38,26 @@ namespace BlanketGhost.Tools.Editor
             {
                 if (GUILayout.Button("Adjust Content Size", GUILayout.Height(20), GUILayout.Width(buttonWidth)))
                 {
-                    contentSizeAdjuster.AdjustContentSize();
+                    foreach (ContentSizeAdjuster adjuster in targets)
+                    {
+                        // Children are resized too, so record the whole hierarchy.
+                        Undo.RegisterFullObjectHierarchyUndo(adjuster.gameObject, "Adjust Content Size");
+                        adjuster.AdjustContentSizeImmediate();
+                    }
                 }
                 if (GUILayout.Button("Get Child Adjusters", GUILayout.Height(20), GUILayout.Width(buttonWidth)))
                 {
-                    contentSizeAdjuster.GetChildAdjusters();
+                    foreach (ContentSizeAdjuster adjuster in targets)
+                    {
+                        // Fill nested adjusters too, so one click sets up the whole tree.
+                        ContentSizeAdjuster[] adjusters = adjuster.GetComponentsInChildren<ContentSizeAdjuster>(true);
+                        Undo.RecordObjects(adjusters, "Get Child Adjusters");
+                        foreach (ContentSizeAdjuster nested in adjusters)
+                        {
+                            nested.GetChildAdjusters();
+                            EditorUtility.SetDirty(nested);
+                        }
+                    }
                 }
             }
             EditorGUILayout.EndHorizontal();

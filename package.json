@@ -1,9 +1,12 @@
 {
   "name": "com.blanket-ghost.content-size-adjuster",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "displayName": "Content Size Adjuster",
-  "description": "A replacement for Unity's Content Size Fitter.",
-  "unity": "2019.4",
+  "description": "A replacement for Unity's Content Size Fitter that sizes nested content from the inside out.",
+  "unity": "2021.1",
+  "dependencies": {
+    "com.unity.ugui": "1.0.0"
+  },
   "keywords": [
     "content",
     "size",
@@ -12,5 +15,10 @@
   ],
   "author": {
     "name": "Blanket Ghost"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GhostUnderBlanket/content-size-adjuster.git"
   }
 }
